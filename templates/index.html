@@ -1,0 +1,46 @@
+{% extends "base.html" %} {% block title %}Inicio{% endblock %} {% block content
+%}
+<div class="dashboard">
+  <div class="stats">
+    <div class="stat-card">
+      <i class="fas fa-users"></i>
+      <h3>Usuarios activos</h3>
+      <span class="number" id="total-users">0</span>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-book"></i>
+      <h3>Libros totales</h3>
+      <span class="number" id="total-books">0</span>
+    </div>
+    <div class="stat-card">
+      <i class="fas fa-exchange-alt"></i>
+      <h3>Préstamos hoy</h3>
+      <span class="number" id="loans-today">0</span>
+    </div>
+  </div>
+
+  <h2 class="section-title">Acciones rápidas</h2>
+  <div class="actions-grid">
+    <a href="{{ url_for('borrow') }}" class="action-card">
+      <i class="fas fa-arrow-right"></i>
+      <h3>Prestar un libro</h3>
+      <p>Registrar nuevo préstamo</p>
+    </a>
+    <a href="{{ url_for('return_book') }}" class="action-card">
+      <i class="fas fa-arrow-left"></i>
+      <h3>Devolver un libro</h3>
+      <p>Registrar devolución</p>
+    </a>
+    <a href="{{ url_for('report') }}" class="action-card">
+      <i class="fas fa-chart-bar"></i>
+      <h3>Préstamos activos</h3>
+      <p>Ver movimientos de hoy</p>
+    </a>
+    <a href="{{ url_for('books_list') }}" class="action-card">
+      <i class="fas fa-list"></i>
+      <h3>Ver todos los libros</h3>
+      <p>Estado completo del catálogo</p>
+    </a>
+  </div>
+</div>
+{% endblock %}

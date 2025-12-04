@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Biblioteca La Cruz del Sur{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script src="{{ url_for('static', filename='main.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="logo">
+        <i class="fas fa-book-open"></i>
+        <h1>Biblioteca La Cruz del Sur</h1>
+      </div>
+      <p class="tagline">Gestión inteligente de préstamos • 2025</p>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages() %} {% if messages %} {% for
+      message in messages %}
+      <div class="alert success">{{ message }}</div>
+      {% endfor %} {% endif %} {% endwith %} {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+      <p>© 2025 Biblioteca La Cruz del Sur • Sistema desarrollado con Flask</p>
+    </footer>
+  </body>
+</html>
